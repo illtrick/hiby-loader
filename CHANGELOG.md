@@ -4,6 +4,15 @@ All notable changes to this project. Format follows
 [Keep a Changelog](https://keepachangelog.com); versioning follows
 [SemVer](https://semver.org) (see README → Versioning).
 
+## [0.5.1] - 2026-12-17
+
+### Fixed
+- The app crashed at start ("Failed to resolve Python.Runtime.Loader.Initialize")
+  when unzipped from a browser download. Windows marks such files as coming
+  from the internet, and .NET refused to load the app's own components. A
+  `HibyLoader.exe.config` next to the exe now allows them to load; Windows'
+  marks are left in place.
+
 ## [0.5.0] - 2026-12-17
 
 First release from the public repository,

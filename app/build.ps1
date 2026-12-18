@@ -28,6 +28,11 @@ foreach ($tool in "ffmpeg", "ffprobe") {
     if ($len -lt 1MB) { throw "$tool.exe looks like a shim ($len bytes) - point PATH at the real binaries" }
 }
 
+# Without this next to the exe, a copy unzipped from a browser download crashes
+# at start (.NET won't load internet-marked assemblies). See the file itself.
+Copy-Item "HibyLoader.exe.config" "$app\HibyLoader.exe.config" -Force
+if (-not (Test-Path "$app\HibyLoader.exe.config")) { throw "HibyLoader.exe.config missing from build" }
+
 # A release must never carry anyone's settings or logs
 if (Test-Path "$app\data") { throw "$app\data exists - refusing to ship user data" }
 
