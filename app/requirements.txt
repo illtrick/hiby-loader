@@ -1,0 +1,6 @@
+﻿requests>=2.32
+mutagen>=1.48
+pillow>=12
+yt-dlp>=2026.12.12
+pywebview>=5.4
+pytest>=8

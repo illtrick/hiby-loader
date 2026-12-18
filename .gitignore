@@ -1,0 +1,28 @@
+# Audio library — 911 MB, lives on the SD card and is rebuildable by the app
+/Music/
+
+# Retired CLI pipeline + data artifacts (kept locally; in git history if needed)
+/_legacy/
+
+# Firmware images — re-downloadable from hiby.com / rockbox.org
+/firmware/
+
+# Archives (handoff zip, release zips)
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# HiBy Loader app runtime state & build output (future)
+/app/data/
+/app/dist/
+/app/build/
+
+# OS junk
+Thumbs.db
+Desktop.ini
+._*
+.DS_Store
